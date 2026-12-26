@@ -1,5 +1,7 @@
 # Dadá Gourmet
 
+**Site:** [dadagourmet.vercel.app](https://dadagourmet.vercel.app)
+
 Cardápio online da Dadá Gourmet, doceria artesanal em Fortaleza, CE. O cliente escolhe os doces, monta o pedido na sacola e envia tudo pronto pelo WhatsApp.
 
 ## O que o site faz
@@ -19,7 +21,7 @@ HTML, CSS e JavaScript puros, em um único arquivo, sem instalação nem etapa d
 
 ```
 index.html      página, estilos e código
-img/            logo e fotos da capa
+img/            logo, fotos da capa e imagem de compartilhamento
 .vercelignore   arquivos que não vão para o site
 ```
 

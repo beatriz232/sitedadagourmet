@@ -7,6 +7,17 @@
 <meta name="description" content="Potinhos, brownies, bolos caseiros e sobremesas na travessa no Conjunto Ceará, em Fortaleza. Escolha seus doces e peça pelo WhatsApp.">
 <meta name="theme-color" content="#2B1611">
 <link rel="icon" href="img/logo.png">
+<link rel="canonical" href="https://dadagourmet.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Dadá Gourmet">
+<meta property="og:title" content="Cardápio Dadá Gourmet">
+<meta property="og:description" content="Potinhos, brownies, bolos caseiros e sobremesas na travessa. Monte seu pedido e envie pelo WhatsApp.">
+<meta property="og:url" content="https://dadagourmet.vercel.app/">
+<meta property="og:image" content="https://dadagourmet.vercel.app/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -454,6 +465,8 @@ const prazo='<div class="prazo"><b>Até que horas pedir</b><dl><div><dt>Para a m
 document.getElementById('menu').innerHTML=SEC.map(([g,n,t])=>{const l=P.filter(x=>x.g===g&&!x.pai);return `<section class="sec" id="s-${g}" style="--n:${l.length}"><div class="st"><h2>${n}</h2>${g==='bolo'||g==='trav'?'<b class="selo">Por encomenda</b>':''}${t?`<p>${t}</p>`:''}${g==='bolo'||g==='trav'?prazo:''}</div>${g==='trav'?`<div class="tb"><div class="tl th" aria-hidden="true"><span></span>${TAM.map(([t,p])=>`<span>${t}<small>${p}</small></span>`).join('')}</div>${TRAVESSAS.map(([n],i)=>`<div class="tl"><h3>${n}</h3>${l.filter(x=>x.tv===i).map(x=>`<a href="#doce-${x.id}" aria-label="${x.n}, ${semP(x)?'preço a combinar':brl(x.p)}"><small>${x.l}</small>${semP(x)?'A combinar':brl(x.p)}</a>`).join('')}</div>`).join('')}</div>`:['bolo','pote','brownie'].includes(g)?`<div><ul class="lista">${l.map(linha).join('')}</ul>${g==='bolo'?extraBolos:''}</div>`:`<div class="grid${l.length<3?' par':''}">${l.map(card).join('')}</div>`}</section>`}).join('');
 const $=id=>document.getElementById(id);
 try{const s=JSON.parse(localStorage.getItem('dada-pedido2')||'{}');for(const k in (s.q||{}))if(P.some(x=>x.id===k))q[k]=s.q[k];if(s.nome)$('nome').value=s.nome;if(s.modo)$('modo').value=s.modo;if(s.end)$('end').value=s.end}catch(e){}
+/* hora de Fortaleza (UTC-3), seja qual for o fuso do aparelho */
+const agoraCE=()=>{const n=new Date();return new Date(n.getTime()+(n.getTimezoneOffset()-180)*6e4)};
 /* HORÁRIOS (em horas; 0 = domingo, 6 = sábado). Para mudar, mexa só aqui */
 const RETIRADA=[8,22];                                          /* retirada e Uber/99, todos os dias */
 const ENTREGA=d=>d===0||d===6?[8,22]:[20,22];                   /* fim de semana : segunda a sexta */
@@ -463,10 +476,10 @@ const TARDE=13, NOITE=18;                                       /* a tarde come�
 const PEDIR_TARDE=11;                                           /* para a tarde de hoje, pedir até as 11h */
 const PEDIR_NOITE=14;                                           /* para a noite de hoje, pedir até as 14h */
 const PEDIR_MANHA=20;                                           /* para a manhã de amanhã, pedir até as 20h de hoje */
-const dia0=(k=0)=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate()+k)};
+const dia0=(k=0)=>{const n=agoraCE();return new Date(n.getFullYear(),n.getMonth(),n.getDate()+k)};
 /* horas livres num dia, de meia em meia hora */
 function horas(dt,modo,enc){
-  const n=new Date(),agora=n.getHours()+n.getMinutes()/60,k=Math.round((dt-dia0())/864e5);
+  const n=agoraCE(),agora=n.getHours()+n.getMinutes()/60,k=Math.round((dt-dia0())/864e5);
   let [a,b]=modo==='entrega'?ENTREGA(dt.getDay()):RETIRADA;
   if(k<0)return [];
   if(enc){
@@ -477,7 +490,7 @@ function horas(dt,modo,enc){
   const o=[];for(let h=Math.ceil(a*2)/2;h<=b;h+=.5)o.push(String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00'));return o;
 }
 function loja(){
-  const h=new Date().getHours(),[a,b]=RETIRADA;
+  const h=agoraCE().getHours(),[a,b]=RETIRADA;
   return h>=a&&h<b?{aberto:true,txt:'Aberto até as '+b+'h'}:{txt:'Fechado, abre '+(h<a?'hoje':'amanhã')+' às '+a+'h'};
 }
 let autoDia=false; /* mudou sozinho para Outro dia */
@@ -502,7 +515,7 @@ function render(){
   else if(hOk&&autoDia&&!$('dia').value){rh.checked=true;autoDia=false}
   rh.closest('label').hidden=!hOk;
   $('encTxt').hidden=hOk&&!temEnc;
-  $('encTxt').textContent=temEnc?'Bolos e sobremesas na travessa são por encomenda. '+(hOk?'Pedindo agora, para hoje ficam prontos a partir das '+(new Date().getHours()<PEDIR_TARDE?TARDE:NOITE)+'h.':'Para receber no mesmo dia, o pedido vai até as '+PEDIR_NOITE+'h.'+(new Date().getHours()>=PEDIR_MANHA?' Para amanhã, a partir das '+TARDE+'h.':'')):'O horário de hoje já encerrou. Escolha outro dia.';
+  $('encTxt').textContent=temEnc?'Bolos e sobremesas na travessa são por encomenda. '+(hOk?'Pedindo agora, para hoje ficam prontos a partir das '+(agoraCE().getHours()<PEDIR_TARDE?TARDE:NOITE)+'h.':'Para receber no mesmo dia, o pedido vai até as '+PEDIR_NOITE+'h.'+(agoraCE().getHours()>=PEDIR_MANHA?' Para amanhã, a partir das '+TARDE+'h.':'')):'O horário de hoje já encerrou. Escolha outro dia.';
   const quando=document.querySelector('input[name=quando]:checked').value;
   $('diaL').hidden=quando!=='agendar';
   const diaV=$('dia').value; let diaTxt='';
@@ -527,7 +540,7 @@ function render(){
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;q[id]=Math.max(0,Math.min(50,(q[id]||0)+Number(b.dataset.d)));render()});
 for(const id of ['nome','modo','end','obs','dia','hora','pag','troco'])$(id).addEventListener('input',render);
 for(const r of document.querySelectorAll('input[name=quando]'))r.addEventListener('change',render);
-{const t=new Date();t.setDate(t.getDate()+1);$('dia').min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+{const t=agoraCE();t.setDate(t.getDate()+1);$('dia').min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
 render();setInterval(render,60000);
 /* página do doce: abre pelo endereço #doce-..., então o botão voltar do celular também fecha */
 const dlg=$('doce'); let atual=null,qtd=1,dentro=false;
