@@ -15,14 +15,17 @@ Cardápio online da Dadá Gourmet, doceria artesanal em Fortaleza, CE. O cliente
 
 ## Tecnologias
 
-HTML, CSS e JavaScript puros, em um único arquivo, sem instalação nem etapa de build. As fontes Lora e Poppins vêm do Google Fonts.
+HTML, CSS e JavaScript puros, sem instalação nem etapa de build. O código é formatado com o Prettier. As fontes Lora e Poppins vêm do Google Fonts.
 
 ## Estrutura
 
 ```
-index.html      página, estilos e código
-img/            logo, fotos da capa e imagem de compartilhamento
-.vercelignore   arquivos que não vão para o site
+index.html        estrutura da página
+css/style.css     visual e adaptação a cada tela
+js/cardapio.js    produtos e preços
+js/horarios.js    horários de entrega, retirada e encomenda
+js/app.js         seções, sacola e mensagem do WhatsApp
+img/              logo, fotos da capa e imagem de compartilhamento
 ```
 
 ## Como rodar
@@ -31,20 +34,18 @@ Abra a pasta no VS Code, clique com o botão direito em `index.html` e escolha *
 
 ## Como mudar o cardápio
 
-Tudo fica dentro do `<script>` do `index.html`:
-
 | O que mudar | Onde |
 |---|---|
-| Potinhos e brownies | lista `ALL` |
-| Bolos e preços | lista `BOLOS` |
-| Cobertura, mini bolo e bolo piscina | `COBERTURA`, `MINI`, `MINI_COB` e `PISCINA` |
-| Travessas (500 ml, 1 litro e 2 litros) | lista `TRAVESSAS` |
-| Horários e prazos de encomenda | bloco `HORÁRIOS` |
+| Potinhos e brownies | lista `ALL`, em `js/cardapio.js` |
+| Bolos e preços | lista `BOLOS`, em `js/cardapio.js` |
+| Cobertura, mini bolo e bolo piscina | `COBERTURA`, `MINI`, `MINI_COB` e `PISCINA`, em `js/cardapio.js` |
+| Travessas (500 ml, 1 litro e 2 litros) | lista `TRAVESSAS`, em `js/cardapio.js` |
+| Horários e prazos de encomenda | `js/horarios.js` |
 
 - Use ponto no preço: `7.5` aparece como R$ 7,50.
 - `on:false` esconde um item sem apagar.
-- Se mudar os horários, atualize também o quadro "Até que horas pedir" (`prazo`) e os textos de "Como receber".
-- A taxa de entrega aparece no cálculo (`taxa`), na opção de entrega do pedido e em "Como receber".
+- Se mudar os horários, atualize também o quadro "Até que horas pedir" (`prazo`, em `js/app.js`) e os textos de "Como receber", no `index.html`.
+- A taxa de entrega aparece no cálculo (`taxa`, em `js/app.js`), na opção de entrega do pedido e em "Como receber".
 
 ## Publicação
 

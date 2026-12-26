@@ -1,634 +1,405 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cardápio Dadá Gourmet</title>
-<meta name="description" content="Potinhos, brownies, bolos caseiros e sobremesas na travessa no Conjunto Ceará, em Fortaleza. Escolha seus doces e peça pelo WhatsApp.">
-<meta name="theme-color" content="#2B1611">
-<link rel="icon" href="img/logo.png">
-<link rel="canonical" href="https://dadagourmet.vercel.app/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Dadá Gourmet">
-<meta property="og:title" content="Cardápio Dadá Gourmet">
-<meta property="og:description" content="Potinhos, brownies, bolos caseiros e sobremesas na travessa. Monte seu pedido e envie pelo WhatsApp.">
-<meta property="og:url" content="https://dadagourmet.vercel.app/">
-<meta property="og:image" content="https://dadagourmet.vercel.app/img/compartilhar.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* Cores da marca: chocolate no fundo, rosa da logo no destaque */
-:root{color-scheme:dark;--bg:#2B1611;--card:#1C0D09;--field:#38201A;--line:#4E2F27;--ink:#FFF3EE;--soft:#D3B4AA;--pink:#FFB3BF;--dark:#3A120B;--pad:clamp(16px,3vw,52px)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);overflow-x:clip;color:var(--ink);font:400 16px/1.5 Poppins,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{line-height:1.25;font-weight:600}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-/* capa */
-.capa{display:flex;height:clamp(150px,19vw,290px);overflow:hidden}
-.capa img{flex:1 1 0;width:0;height:100%;object-fit:cover}
-@media(max-width:700px){.capa img:nth-child(n+4){display:none}}
-.loja{padding:0 var(--pad)}
-.logo{display:block;width:clamp(104px,10vw,148px);margin-top:calc(clamp(104px,10vw,148px) * -.6);position:relative;filter:drop-shadow(0 4px 10px rgb(28 13 9 / .6))}
-.loja h1{font-size:clamp(24px,2.4vw,32px);margin-top:12px}
-.dados{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:6px;color:var(--soft)}
-.dados a{color:var(--pink);font-weight:600;text-underline-offset:4px}
-
-/* marca: logo grande e nome em destaque */
-.loja{display:flex;flex-direction:column;align-items:center;text-align:center}
-.loja .logo{width:178px;margin-top:-92px}
-.loja h1{font:italic 700 46px/1.1 Lora,Georgia,serif;margin-top:10px}
-.loja .dados{justify-content:center;align-items:center;gap:0 18px;margin-top:4px}
-.dados .lk{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--pink);font-weight:600;text-decoration:none}
-.dados .lk:hover{text-decoration:underline;text-underline-offset:4px}
-/* aberto ou fechado */
-.ab{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#FFC2A8}
-.ab::before{content:'';width:10px;height:10px;border-radius:50%;background:currentColor}
-.ab.sim{color:#9BE8AE}
-@media(max-width:430px){.dados span:first-child:not(.lk span){flex-basis:100%}}
-@media(min-width:700px){
- .loja{flex-direction:row;align-items:flex-end;text-align:left;gap:clamp(20px,2.4vw,40px)}
- .loja .logo{width:clamp(210px,18vw,290px);margin-top:calc(clamp(210px,18vw,290px) * -.52)}
- .loja h1{font-size:clamp(52px,5.4vw,88px);line-height:1;margin:0}
- .loja .dados{justify-content:flex-start;gap:0 26px;margin-top:10px;font-size:17px}
- .marca{padding:18px 0 6px}
-}
-
-/* WhatsApp e Instagram */
-.redes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none}
-.soc.wa{background:var(--btn,var(--pink));color:var(--btnInk,var(--dark));border-color:transparent}
-.receber .fale{margin:28px 0 0}
-@media(max-width:430px){.redes{gap:8px}.soc{padding:0 10px;font-size:14px;gap:6px}}
-
-.topo{padding-bottom:38px}
-/* faixas: cada categoria tem sua cor e começa com a borda ondulada da logo */
-.sec,.receber{position:relative;background:var(--bg);color:var(--ink);padding:44px var(--pad) 58px;scroll-margin-top:46px}
-.sec::before,.receber::before{content:'';position:absolute;left:0;right:0;top:-15px;height:16px;background:radial-gradient(circle at 50% 100%,var(--bg) 15px,transparent 15.6px) 50% 0/32px 16px repeat-x}
-.sec,.receber,.doce,.order{--pts:#7A4C41;--price:var(--pink);--btn:var(--pink);--btnInk:var(--dark)}
-#s-pote,#s-trav{--pts:#E08C9B;--bg:#FFC4CD;--card:#FFFFFF;--field:#FFE3E7;--line:#F3A3B0;--ink:#3A120B;--soft:#6E3A2C;--price:#A3214C;--btn:#5B1D12;--btnInk:#FFF3EE;color-scheme:light}
-#s-bolo{--pts:#F2A3AF;--bg:#FCEADC;--card:#FFFFFF;--field:#FFD9DE;--line:#F2A3AF;--ink:#3A120B;--soft:#6E3A2C;--price:#A3214C;--btn:#5B1D12;--btnInk:#FFF3EE;color-scheme:light}
-#s-pote :focus-visible,#s-bolo :focus-visible,#s-trav :focus-visible{outline-color:#5B1D12}
-.st{margin-bottom:20px}
-.st h2{font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(34px,3vw,52px);font-weight:700;line-height:1.1;text-wrap:balance}
-.selo{display:inline-block;margin-top:12px;padding:6px 16px;border-radius:999px;background:var(--btn);color:var(--btnInk);font-size:16px;font-weight:600}
-.prazo{margin-top:16px;padding:14px 16px;border-radius:16px;background:#FFFFFF}
-#s-bolo .prazo{border:1.5px solid var(--line)}
-.prazo b{font-size:16px;font-weight:700}
-.prazo dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 0}
-.prazo dt{font-size:14px;color:var(--soft);line-height:1.3}
-.prazo dd{margin:0;font-size:20px;font-weight:700;line-height:1.25;color:var(--price)}
-.prazo small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
-@media(min-width:1000px){.prazo dl{grid-template-columns:1fr;gap:0}.prazo dl div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.prazo dd{text-align:right}}
-.st p{margin-top:10px;font-size:16px;color:var(--soft);max-width:34ch}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.item{display:flex;flex-direction:column;color:var(--ink);background:var(--card);border-radius:20px;padding:10px}
-.item img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:13px;display:block}
-.info{flex:1;display:flex;flex-direction:column;gap:6px;padding:12px 4px 4px}
-.badge{align-self:flex-start;background:#4A2029;color:var(--pink);font-size:13px;font-weight:600;border-radius:8px;padding:3px 10px}
-.item h3{font-size:clamp(16px,1.3vw,19px)}
-.d{font-size:14px;line-height:1.45;color:var(--soft)}
-.prices{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:auto;padding-top:4px}
-.price{font-size:20px;font-weight:700;color:var(--price)}
-.comb{font-size:16px;font-weight:600}
-.dd .comb{font-size:20px}
-.old{color:var(--soft);font-size:15px}
-.qty{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
-.qty button{border:0;min-height:44px;border-radius:12px;font-weight:600}
-.less,.qty output,.m{display:none}
-.add{flex:1;background:var(--btn);color:var(--btnInk)}
-.tem .less,.tem .qty output,.tem .m{display:block}
-.tem .t{display:none}
-.tem .qty button{flex:none;width:48px;font-size:22px;line-height:1}
-.less{background:var(--field)}
-.qty output{font-size:18px;font-weight:600}
-@media(min-width:700px){.grid{gap:18px}.item img{aspect-ratio:5/4}}
-@media(min-width:1000px){
- .sec{display:grid;grid-template-columns:clamp(210px,18vw,320px) minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:center;padding-block:56px 70px}
- .st{margin:0}
- .grid{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
- #s-pote,#s-brownie,#s-bolo,#s-trav{align-items:start}
- /* com 1 ou 2 doces, o cartão fica deitado */
- .par .item{flex-direction:row;gap:12px}
- .par .item img{width:46%;aspect-ratio:1/1;max-height:none;align-self:center}
- .par .info{padding:8px 8px 8px 6px}
- .par .info{justify-content:center}.par .prices{margin-top:0}.par .qty{margin-top:10px}
- .par .item h3{font-size:clamp(18px,1.5vw,24px)}
-}
-
-/* listas de preço: nome, pontinhos e valor */
-.price small{font-size:14px;font-weight:500}
-.lista{list-style:none;margin:0;padding:0}
-.linha{display:flex;align-items:center;gap:10px;padding:5px 0;break-inside:avoid;scroll-margin-top:20px}
-.linha h3{font-size:clamp(17px,1.5vw,21px);font-weight:700;line-height:1.2}
-.linha h3 a{display:block;text-decoration:none;padding:4px 0}
-.linha h3 a:hover{text-decoration:underline;text-underline-offset:4px}
-.linha small{display:block;font-size:14px;font-weight:500;color:var(--price);margin-top:-2px}
-.pts{flex:1;min-width:14px;border-bottom:3px dotted var(--pts)}
-.linha .price{flex:none;white-space:nowrap;font-size:clamp(18px,1.55vw,22px)}
-.linha .qty{margin:0;gap:4px;flex:none}
-.linha .add,.linha .less,.linha.tem .qty button{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:22px;font-weight:600;line-height:1}
-.linha .less{color:var(--ink)}
-.linha .qty output{min-width:20px;text-align:center}
-.esp{display:grid;gap:14px;margin-top:22px;padding-top:22px;border-top:2px solid var(--pts)}
-.esp h3{font:italic 700 clamp(26px,2.3vw,34px)/1.15 Lora,Georgia,serif}
-.esp h3 b{color:var(--price);white-space:nowrap}
-.esp p{margin:6px 0 12px;font-size:15px;color:var(--soft)}
-.esp .add{display:inline-grid;padding:0 22px}
-.cobre{margin-top:20px;padding:14px 18px;border-radius:16px;background:#FFC4CD;text-align:center;font-size:18px;font-weight:600}
-.cobre b{color:var(--price);white-space:nowrap}
-.cobre small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
-/* travessas: tabela de tamanhos, cada preço é um botão */
-.tb{background:var(--card);border-radius:22px;padding:6px 16px}
-.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 0;border-bottom:2px dashed #FFC4CD}
-.tl:last-child{border:0}
-.tl h3{grid-column:1/-1;font-size:18px;font-weight:700}
-.tl a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;padding:4px;border:1.5px solid var(--line);border-radius:14px;color:var(--price);font-weight:700;font-size:16px;line-height:1.25;white-space:nowrap;text-decoration:none}
-.tl a small{font-size:13px;font-weight:500;color:var(--soft)}
-.tl a:nth-of-type(2){background:#FFC4CD;border-color:#FFC4CD;color:var(--ink)}
-.tl a:hover{border-color:var(--btn)}
-.tl.th{display:none}
-@media(min-width:700px){
- .tb{padding:10px 26px}
- .tl{grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:12px;align-items:center;padding:7px 0}
- .tl h3{grid-column:auto;font-size:clamp(17px,1.5vw,21px)}
- .tl a{min-height:44px;font-size:clamp(17px,1.4vw,20px)}
- .tl a small{display:none}
- .tl.th{display:grid;border-bottom:3px solid #FFC4CD}
- .th span{text-align:center;font-size:20px;font-weight:700;line-height:1.2}
- .th small{display:block;font-size:14px;font-weight:600;color:var(--price)}
-}
-#dV{display:grid;gap:14px}
-.lp small{display:block;font-size:14px;color:var(--soft)}
-.lines li.lp{align-items:center}
-.mq{flex:none;display:flex;align-items:center;gap:6px}
-.mq b{min-width:22px;text-align:center}
-.mq button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--field);font-size:20px;line-height:1}
-@media(max-width:380px){.linha{gap:7px}.linha h3{font-size:16px}.linha .price{font-size:17px}.linha .qty output{min-width:14px}}
-@media(min-width:700px){.esp{grid-template-columns:1fr 1fr;gap:28px}}
-@media(min-width:1000px){.lista{columns:2;column-gap:clamp(30px,4vw,72px)}}
-.doce.so{width:min(94vw,500px)}
-.doce.so .dg{grid-template-columns:1fr}
-@media(min-width:700px){#s-trav .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1300px){#s-trav .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
-/* como receber */
-.receber h2{font:italic 700 clamp(28px,2.4vw,36px)/1.2 Lora,Georgia,serif;margin-bottom:18px}
-.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
-.ways>div{display:flex;gap:14px}
-.ico{flex:none;color:var(--price)}
-.ways b{display:block;font-weight:600}
-.ways small{font-size:15px;color:var(--soft)}
-
-/* faixa fixa no topo: abas e sacola */
-.barra{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--line);padding:8px var(--pad)}
-.abas{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.abas::-webkit-scrollbar{display:none}
-.abas a{flex:none;display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:12px;font-size:16px;font-weight:600;white-space:nowrap;text-decoration:none}
-.abas a[aria-current]{background:var(--field);color:var(--pink)}
-.sacola{flex:none;position:relative;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--pink);color:var(--dark);font-weight:600;white-space:nowrap}
-#barN{min-width:24px;height:24px;border-radius:12px;padding:0 6px;background:var(--dark);color:var(--ink);font-size:14px;line-height:24px;text-align:center}
-
-body:not(.rolou) .barra{background:none;border-color:transparent;pointer-events:none}
-body:not(.rolou) .abas{visibility:hidden}
-body:not(.rolou) .sacola{pointer-events:auto;box-shadow:0 4px 14px rgb(28 13 9 / .45)}
-/* nomes das categorias, ao lado do nome da loja */
-.nomes{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:24px var(--pad) 0}
-.nomes a{display:grid;place-items:center;min-height:50px;padding:6px 12px;border:1.5px solid var(--pink);border-radius:14px;color:var(--ink);font-size:15px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none}
-.nomes a:hover{background:var(--pink);color:var(--dark)}
-@media(min-width:700px){.nomes{grid-template-columns:repeat(4,1fr);gap:14px;padding-top:26px}.nomes a{min-height:56px;font-size:clamp(15px,1.4vw,20px)}}
-
-.err{color:#FFC2A8;font-size:14px;font-weight:500}
-.order [aria-invalid=true]{border-color:#FFC2A8}
-.order textarea{resize:vertical;min-height:48px}
-.order input[type=date]{appearance:none;-webkit-appearance:none;text-align:left}
-.aviso{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 32px);padding:13px 20px;border-radius:14px;background:#FFF3EE;color:var(--dark);font-weight:600;line-height:1.3;box-shadow:0 8px 28px rgb(20 6 3 / .45);transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:.2s}
-.aviso svg{flex:none;color:#A3214C}
-.aviso.on{transform:translate(-50%,0);opacity:1;visibility:visible}
-@media(prefers-reduced-motion:reduce){.aviso{transition:none}}
-.subir{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:4;display:none;place-items:center;width:54px;height:54px;border:0;border-radius:50%;background:var(--pink);color:var(--dark);box-shadow:0 6px 18px rgb(20 6 3 / .5)}
-@media(max-width:999px){.subir.on{display:grid}}
-
-/* janela do pedido */
-.order{position:fixed;inset:0 0 0 auto;margin:0;width:min(100%,460px);max-width:none;height:100dvh;max-height:none;overflow-y:auto;overscroll-behavior:contain;border:0;padding:20px;background:var(--card);color:var(--ink);flex-direction:column;gap:14px}
-.order[open]{display:flex}
-.order>*{flex:none}
-.order::backdrop{background:rgb(20 6 3 / .7)}
-body:has(.order[open]){overflow:hidden}
-.oh{display:flex;justify-content:space-between;align-items:center}
-.oh h2{font-size:24px}
-.close{border:0;border-radius:12px;background:var(--field);min-height:44px;padding:0 18px;font-weight:600}
-.lines{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.lines li,.total{display:flex;justify-content:space-between;gap:12px}
-.lines li span:last-child,.total span:last-child{white-space:nowrap;font-weight:600}
-.empty,.note{color:var(--soft)}
-.note{font-size:14px;text-align:center}
-.order label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px}
-.order input,.order select,.order textarea{width:100%;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--field);min-height:48px}
-.order ::placeholder{color:var(--soft);opacity:1}
-.seg{border:0;margin:0;padding:0;display:grid;gap:8px}
-.seg legend{font-weight:500;font-size:15px;padding:0;margin-bottom:6px}
-.order .opt{flex-direction:row;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;background:var(--field)}
-.order .opt input{width:20px;min-height:0;height:20px;accent-color:var(--pink)}
-.opt:has(:disabled){opacity:.5}
-.row2{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
-.hint{font-size:14px;color:var(--soft)}
-.hint:empty{display:none}
-.total{font-size:22px;font-weight:600;border-top:1px solid var(--line);padding-top:14px}
-.send{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;background:var(--pink);color:var(--dark);font-size:17px;font-weight:600;text-decoration:none;padding:8px 16px}
-.send[aria-disabled=true]{opacity:.45;pointer-events:none}
-@media(min-width:700px){.item img{max-height:270px}}
-#s-musse .item img{object-position:50% 12%}
-
-/* cartão inteiro clicável */
-.item{position:relative}
-.item h3 a{text-decoration:none}
-.item h3 a::after{content:'';position:absolute;inset:0;border-radius:20px}
-.item .qty{position:relative;z-index:1}
-a.add{display:grid;place-items:center;min-height:44px;border-radius:12px;font-weight:600;text-decoration:none;text-align:center}
-
-/* janela do doce */
-.doce{margin:auto;width:min(94vw,940px);max-width:none;max-height:min(94dvh,760px);border:0;border-radius:24px;padding:0;background:var(--card);color:var(--ink);overflow:hidden auto;overscroll-behavior:contain}
-.doce::backdrop{background:rgb(20 6 3 / .72)}
-body:has(.doce[open]){overflow:hidden}
-.x{position:absolute;top:14px;right:14px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--field)}
-.dg{display:grid;grid-template-columns:1fr 1fr}
-.foto{display:block;width:100%;height:100%;min-height:min(46vw,470px);object-fit:cover}
-.dd{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px clamp(20px,3vw,34px)}
-.dd h2{font-size:clamp(24px,2.4vw,30px);padding-right:44px;text-wrap:balance}
-.dd .d{font-size:16px}
-.dd .prices{margin:0;padding:0}
-.dd .price{font-size:28px}
-.dd .old{font-size:17px}
-.vars{border:0;margin:0;padding:0}
-.vars legend{padding:0;margin-bottom:8px;font-weight:600}
-.vars div{display:flex;flex-wrap:wrap;gap:8px}
-.vars button{min-height:46px;padding:0 16px;border:1px solid #8A6158;border-radius:12px;background:none}
-.vars button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--dark);font-weight:600}
-.buy{display:flex;gap:10px;margin-top:4px}
-.step{display:flex;align-items:center;border-radius:14px;background:var(--field)}
-.step button{width:44px;height:54px;border:0;background:none;font-size:22px}
-.step button:disabled{opacity:.4;cursor:default}
-.step output{width:28px;text-align:center;font-weight:600;font-size:18px}
-.put{flex:1;min-height:54px;border:0;border-radius:14px;background:var(--pink);color:var(--dark);font-weight:600}
-.dr{color:var(--soft);font-size:14px}
-.share{align-self:flex-start;min-height:44px;border:0;padding:0;background:none;color:var(--pink);font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:699px){
- .doce{width:100%;margin:auto 0 0;max-height:94dvh;border-radius:24px 24px 0 0}
- .dg{grid-template-columns:1fr}
- .foto{height:38dvh;min-height:0}
- .dd{padding:20px 18px 16px;gap:12px}.dd h2{padding:0}
-}
-
-/* celular */
-@media(max-width:699px){
- .doce.so{width:100%}
- a.add{font-size:14px}
- .item:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;gap:10px}
- .item:last-child:nth-child(odd) img{width:46%}
- .barra{padding:8px 10px 8px 6px;gap:8px}.abas{gap:0;mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}.abas a{padding:0 8px;font-size:14px}.sacola{padding:0 13px;gap:7px}.sacola #barT{display:none}
-}
-</style>
-</head>
-<body>
-<div class="barra"><nav class="abas" id="cats" aria-label="Categorias, atalho"></nav><button type="button" id="bar" class="sacola" aria-label="Ver pedido" data-abrir><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="barN" hidden>0</span><span id="barT">Pedido</span></button></div>
-<header id="inicio">
-  <div class="capa" aria-hidden="true"><img src="img/pudim-grande.jpg" alt=""><img src="img/brownie-ninho.jpg" alt=""><img src="img/bolo-amarelo.jpg" alt=""><img src="img/brigadeirao.jpg" alt=""><img src="img/delicia-abacaxi.jpg" alt=""></div>
-  <div class="topo"><div class="loja">
-    <img class="logo" src="img/logo.png" alt="Logo da Dadá Gourmet: feito com amor, como receita de vó">
-    <div class="marca"><h1>Dadá Gourmet</h1>
-    <p class="dados"><span>Fortaleza, CE</span><span class="ab" id="ab" role="status" hidden></span><a class="lk" href="https://wa.me/5585989088848?text=Ol%C3%A1%2C%20Dad%C3%A1%20Gourmet%21%20Vim%20pelo%20card%C3%A1pio%20e%20queria%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg><span>WhatsApp</span></a><a class="lk" href="https://www.instagram.com/dadagourmetofc" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg><span>@dadagourmetofc</span></a></p></div>
-  </div>
-  <nav class="nomes" id="nomes" aria-label="Categorias"></nav></div>
-</header>
-<main>
-  <div class="menu" id="menu"></div>
-  <section class="receber" id="receber">
-    <h2>Como receber</h2>
-    <div class="ways">
-        <div><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Entrega</b><small>No Conjunto Ceará, por R$ 2,00. De segunda a sexta, das 20h às 22h. Sábado e domingo, das 8h às 22h.</small></span></div>
-        <div><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span><b>Retirada</b><small>No Conjunto Ceará, todos os dias, das 8h às 22h. Combinamos o local pelo WhatsApp.</small></span></div>
-        <div><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l2-5h10l2 5"/><path d="M3 12h18v5H3z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span><b>Uber ou 99</b><small>Se você pedir para receber por Uber ou 99, a corrida é por sua conta. O valor não entra no total do site: combinamos pelo WhatsApp.</small></span></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cardápio Dadá Gourmet</title>
+    <meta
+      name="description"
+      content="Potinhos, brownies, bolos caseiros e sobremesas na travessa no Conjunto Ceará, em Fortaleza. Escolha seus doces e peça pelo WhatsApp."
+    />
+    <meta name="theme-color" content="#2B1611" />
+    <link rel="icon" href="img/logo.png" />
+    <link rel="canonical" href="https://dadagourmet.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Dadá Gourmet" />
+    <meta property="og:title" content="Cardápio Dadá Gourmet" />
+    <meta
+      property="og:description"
+      content="Potinhos, brownies, bolos caseiros e sobremesas na travessa. Monte seu pedido e envie pelo WhatsApp."
+    />
+    <meta property="og:url" content="https://dadagourmet.vercel.app/" />
+    <meta property="og:image" content="https://dadagourmet.vercel.app/img/compartilhar.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="barra">
+      <nav class="abas" id="cats" aria-label="Categorias, atalho"></nav>
+      <button type="button" id="bar" class="sacola" aria-label="Ver pedido" data-abrir>
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 8h14l1 13H4z" />
+          <path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg
+        ><span id="barN" hidden>0</span><span id="barT">Pedido</span>
+      </button>
+    </div>
+    <header id="inicio">
+      <div class="capa" aria-hidden="true">
+        <img src="img/pudim-grande.jpg" alt="" /><img src="img/brownie-ninho.jpg" alt="" /><img
+          src="img/bolo-amarelo.jpg"
+          alt=""
+        /><img src="img/brigadeirao.jpg" alt="" /><img src="img/delicia-abacaxi.jpg" alt="" />
       </div>
-      <h2 class="fale">Fale com a gente</h2>
-      <p class="redes"><a class="soc wa" href="https://wa.me/5585989088848?text=Ol%C3%A1%2C%20Dad%C3%A1%20Gourmet%21%20Vim%20pelo%20card%C3%A1pio%20e%20queria%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg><span>(85) 98908-8848</span></a><a class="soc" href="https://www.instagram.com/dadagourmetofc" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg><span>@dadagourmetofc</span></a></p>
-  </section>
-</main>
+      <div class="topo">
+        <div class="loja">
+          <img
+            class="logo"
+            src="img/logo.png"
+            alt="Logo da Dadá Gourmet: feito com amor, como receita de vó"
+          />
+          <div class="marca">
+            <h1>Dadá Gourmet</h1>
+            <p class="dados">
+              <span>Fortaleza, CE</span><span class="ab" id="ab" role="status" hidden></span
+              ><a
+                class="lk"
+                href="https://wa.me/5585989088848?text=Ol%C3%A1%2C%20Dad%C3%A1%20Gourmet%21%20Vim%20pelo%20card%C3%A1pio%20e%20queria%20tirar%20uma%20d%C3%BAvida."
+                target="_blank"
+                rel="noopener"
+                ><svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"
+                  /></svg
+                ><span>WhatsApp</span></a
+              ><a
+                class="lk"
+                href="https://www.instagram.com/dadagourmetofc"
+                target="_blank"
+                rel="noopener"
+                ><svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M17 7h.01" /></svg
+                ><span>@dadagourmetofc</span></a
+              >
+            </p>
+          </div>
+        </div>
+        <nav class="nomes" id="nomes" aria-label="Categorias"></nav>
+      </div>
+    </header>
+    <main>
+      <div class="menu" id="menu"></div>
+      <section class="receber" id="receber">
+        <h2>Como receber</h2>
+        <div class="ways">
+          <div>
+            <span class="ico"
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.5" /></svg></span
+            ><span
+              ><b>Entrega</b
+              ><small
+                >No Conjunto Ceará, por R$ 2,00. De segunda a sexta, das 20h às 22h. Sábado e
+                domingo, das 8h às 22h.</small
+              ></span
+            >
+          </div>
+          <div>
+            <span class="ico"
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" /></svg></span
+            ><span
+              ><b>Retirada</b
+              ><small
+                >No Conjunto Ceará, todos os dias, das 8h às 22h. Combinamos o local pelo
+                WhatsApp.</small
+              ></span
+            >
+          </div>
+          <div>
+            <span class="ico"
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12l2-5h10l2 5" />
+                <path d="M3 12h18v5H3z" />
+                <circle cx="7" cy="17.5" r="1.8" />
+                <circle cx="17" cy="17.5" r="1.8" /></svg></span
+            ><span
+              ><b>Uber ou 99</b
+              ><small
+                >Se você pedir para receber por Uber ou 99, a corrida é por sua conta. O valor não
+                entra no total do site: combinamos pelo WhatsApp.</small
+              ></span
+            >
+          </div>
+        </div>
+        <h2 class="fale">Fale com a gente</h2>
+        <p class="redes">
+          <a
+            class="soc wa"
+            href="https://wa.me/5585989088848?text=Ol%C3%A1%2C%20Dad%C3%A1%20Gourmet%21%20Vim%20pelo%20card%C3%A1pio%20e%20queria%20tirar%20uma%20d%C3%BAvida."
+            target="_blank"
+            rel="noopener"
+            ><svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"
+              /></svg
+            ><span>(85) 98908-8848</span></a
+          ><a
+            class="soc"
+            href="https://www.instagram.com/dadagourmetofc"
+            target="_blank"
+            rel="noopener"
+            ><svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <path d="M17 7h.01" /></svg
+            ><span>@dadagourmetofc</span></a
+          >
+        </p>
+      </section>
+    </main>
 
-<button type="button" class="subir" id="subir" aria-label="Voltar ao topo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button>
-<div class="aviso" id="aviso" role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="avisoT"></span></div>
-
-<dialog class="doce" id="doce" aria-labelledby="dN">
-  <button type="button" class="x" data-voltar aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="dg">
-    <img class="foto" id="dF" src="" alt="">
-    <div class="dd">
-      <h2 id="dN"></h2>
-      <p class="d" id="dD"></p>
-      <div class="prices"><span class="price" id="dP"></span><s class="old" id="dO"></s></div>
-      <div id="dV"></div>
-      <div class="buy"><div class="step"><button type="button" id="dM" aria-label="Diminuir quantidade">−</button><output id="dQ" aria-live="polite">1</output><button type="button" id="dX" aria-label="Aumentar quantidade">+</button></div><button type="button" class="put" id="dA"></button></div>
-      <p class="dr" id="dR"></p>
-      <button type="button" class="share" id="dS">Compartilhar este doce</button>
+    <button type="button" class="subir" id="subir" aria-label="Voltar ao topo">
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" />
+      </svg>
+    </button>
+    <div class="aviso" id="aviso" role="status">
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+      ><span id="avisoT"></span>
     </div>
-  </div>
-</dialog>
 
-<dialog class="order" id="pedido" aria-labelledby="pt">
-    <div class="oh"><h2 id="pt">Seu pedido</h2><button type="button" class="close" id="fechar">Fechar</button></div>
-    <ul class="lines" id="lines"></ul>
-    <p class="empty" id="empty">Toque em Adicionar para escolher seus doces.</p>
-    <label>Seu nome<input id="nome" autocomplete="name" placeholder="Como podemos te chamar?" aria-describedby="e-nome"><small class="err" id="e-nome" hidden>Escreva seu nome.</small></label>
-    <label>Como quer receber?
-      <select id="modo">
-        <option value="entrega">Entrega (+ R$ 2,00)</option>
-        <option value="retirada">Retirada</option>
-        <option value="uber">Uber ou 99 (corrida por sua conta)</option>
-      </select>
-    </label>
-    <label id="endL">Endereço<input id="end" autocomplete="street-address" placeholder="Rua, número e ponto de referência" aria-describedby="e-end"><small class="err" id="e-end" hidden>Escreva o endereço da entrega.</small></label>
-    <fieldset class="seg" id="quandoBox"><legend>Para quando?</legend>
-      <label class="opt"><input type="radio" name="quando" value="hoje" checked> Hoje</label>
-      <label class="opt"><input type="radio" name="quando" value="agendar"> Outro dia</label>
-    </fieldset>
-    <p class="hint" id="encTxt" hidden></p>
-    <div class="row2" id="agendaBox">
-      <label id="diaL" hidden>Dia<input type="date" id="dia" aria-describedby="e-dia"><small class="err" id="e-dia" hidden>Escolha o dia.</small></label>
-      <label>Horário<select id="hora" aria-describedby="e-hora"></select><small class="err" id="e-hora" hidden></small></label>
-    </div>
-    <p class="hint" id="diaTxt" hidden></p>
-    <label>Forma de pagamento
-      <select id="pag">
-        <option value="pix">Pix</option>
-        <option value="dinheiro">Dinheiro</option>
-        <option value="cartao">Cartão (link de pagamento)</option>
-      </select>
-    </label>
-    <label id="trocoL" hidden>Troco para quanto?<input id="troco" inputmode="decimal" placeholder="Ex.: 50 (deixe vazio se não precisar)"></label>
-    <p class="hint" id="pagTxt"></p>
-    <label>Observações<textarea id="obs" rows="1" placeholder="Ex.: sabor da mousse"></textarea></label>
-    <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
-    <p class="hint" id="combTxt" hidden>Falta somar os itens com preço a combinar. Passamos o valor pelo WhatsApp.</p>
-    <a class="send" id="send" href="https://wa.me/5585989088848" aria-disabled="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg>
-      Enviar pedido no WhatsApp</a>
-    <p class="note">O pedido abre no WhatsApp (85) 98908-8848, pronto para enviar.</p>
-  </dialog>
+    <dialog class="doce" id="doce" aria-labelledby="dN">
+      <button type="button" class="x" data-voltar aria-label="Fechar">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <div class="dg">
+        <div class="dd">
+          <h2 id="dN"></h2>
+          <p class="d" id="dD"></p>
+          <div class="prices"><span class="price" id="dP"></span></div>
+          <div id="dV"></div>
+          <div class="buy">
+            <div class="step">
+              <button type="button" id="dM" aria-label="Diminuir quantidade">−</button
+              ><output id="dQ" aria-live="polite">1</output
+              ><button type="button" id="dX" aria-label="Aumentar quantidade">+</button>
+            </div>
+            <button type="button" class="put" id="dA"></button>
+          </div>
+          <p class="dr" id="dR"></p>
+          <button type="button" class="share" id="dS">Compartilhar este doce</button>
+        </div>
+      </div>
+    </dialog>
 
-<script>
-{
-const ALL=[
- {id:'mo',on:false,g:'musse',n:'Musse de morango',p:12,img:'morango'},
- {id:'mc',on:false,g:'musse',n:'Musse de morango com chocolate',p:14,img:'morango-choc'},
- {id:'ma',on:false,g:'musse',n:'Musse de maracujá',p:12,img:'maracuja'},
- {id:'mx',on:false,g:'musse',n:'Musse de maracujá com chocolate',p:14,img:'maracuja-choc'},
- {id:'li',on:false,g:'musse',n:'Musse de limão',p:12,img:'limao'},
- {id:'pu',g:'pote',n:'Pudim',p:7,d:'Potinho de 120 ml'},
- {id:'br',g:'pote',n:'Brigadeirão',p:8,d:'Potinho de 120 ml'},
- {id:'to',g:'pote',n:'Torta de limão',p:8,d:'Potinho de 120 ml'},
- /* sem "p" (preço) o doce aparece como "Preço a combinar" */
- {id:'ab',g:'pote',n:'Delícia de abacaxi',p:8,d:'Creme com pedaços de abacaxi'},
- {id:'bn',g:'brownie',n:'Brownie com Ninho',p:7.5,d:'Potinho de 120 ml'},
- {id:'bb',g:'brownie',n:'Brownie com brigadeiro',p:7.5,d:'Potinho de 120 ml'},
- {id:'ct',on:false,g:'promo',n:'Combo Trio',p:20,de:23,d:'Torta de limão + pudim + brigadeirão',img:'combo-trio'},
- {id:'db',on:false,g:'promo',n:'Dupla Brownie',p:13.5,de:15,d:'2 brownies, você escolhe os sabores',img:'dupla-brownie',escolhe:'dm',bt:'Escolher sabores'},
- /* sabores da Dupla Brownie: se mudar o preço dela, mude aqui também */
- {id:'dn',on:false,pai:'db',g:'promo',n:'Dupla Brownie (2 de Ninho)',p:13.5,de:15,d:'2 brownies com Ninho',img:'brownie-ninho'},
- {id:'dg',on:false,pai:'db',g:'promo',n:'Dupla Brownie (2 de brigadeiro)',p:13.5,de:15,d:'2 brownies com brigadeiro',img:'brownie-brigadeiro'},
- {id:'dm',on:false,pai:'db',g:'promo',n:'Dupla Brownie (1 de cada)',p:13.5,de:15,d:'1 brownie com Ninho e 1 com brigadeiro',img:'dupla-brownie'}];
-/* TRAVESSAS: nome e preço de 500 ml, 1 litro e 2 litros. null = "A combinar" */
-const TRAVESSAS=[
- ['Torta de limão',30,55,100],
- ['Bombom de uva',45,80,150],
- ['Bombom de morango',45,80,150],
- ['Surpresa de uva',45,80,150],
- ['Escondido de brownie',30,55,100],
- ['Delícia de abacaxi',30,50,90],
- ['Pavê de maracujá',30,50,85],
- ['Brigadeirão',30,50,90],
- ['Pudim',25,50,90],
- ['Pavê tradicional',25,40,80],
- ['Mousse na travessa',30,50,90]];
-const TAM=[['500 ml','3 a 4 pessoas'],['1 litro','6 a 8 pessoas'],['2 litros','12 a 15 pessoas']];
-TRAVESSAS.forEach(([n,...ps],i)=>ps.forEach((p,k)=>ALL.push({id:'tv'+i+'_'+k,g:'trav',tv:i,l:TAM[k][0],n:n+' ('+TAM[k][0]+')',p,d:'Serve de '+TAM[k][1]+(n==='Mousse na travessa'?'. Escreva o sabor que você quer nas observações do pedido.':'')})));
-/* BOLOS: [nome na lista, nome no pedido, preço, foto]. Para mudar um preço, mude só aqui */
-const BOLOS=[
- ['Amanteigado','Bolo amanteigado',15],
- ['Chocolate','Bolo de chocolate',15],
- ['Mesclado','Bolo mesclado',15],
- ['Formigueiro','Bolo formigueiro',15],
- ['Laranja','Bolo de laranja',15],
- ['Limão','Bolo de limão',15],
- ['Milho','Bolo de milho',20],
- ['Mole','Bolo mole',20],
- ['Fofo de ninho','Bolo fofo de ninho',20],
- ['Chocolate com café','Bolo de chocolate com café',20],
- ['Abacaxi','Bolo de abacaxi',25],
- ['Goiabada','Bolo de goiabada',25],
- ['Milho cremoso','Bolo de milho cremoso',25],
- ['Mole com coco','Bolo mole com coco',25],
- ['Cenoura com chocolate','Bolo de cenoura com chocolate',25]];
-const COBERTURA=5, MINI=10, MINI_COB=12, PISCINA=25;
-const DUAS=['Fofo de ninho','Chocolate com café']; /* aparecem em duas linhas: sem e com cobertura */
-BOLOS.forEach(([l,n,p,img],i)=>{
-  const duas=DUAS.includes(l);
-  ALL.push({id:'bo'+i,g:'bolo',fam:'bo',sab:i,cob:0,l,n,p,img,cobre:!duas},
-           {id:'bo'+i+'c',pai:duas?'':'bo'+i,g:'bolo',fam:'bo',sab:i,cob:1,l,sub:'Com cobertura',n:n+' (com cobertura)',p:p+COBERTURA,img});
-  ALL.push({id:'mi'+i,pai:'mi',g:'bolo',fam:'mi',sab:i,cob:0,n:'Mini bolo ('+l+')',p:MINI,d:'Serve 1 pessoa'},
-           {id:'mi'+i+'c',pai:'mi',g:'bolo',fam:'mi',sab:i,cob:1,n:'Mini bolo ('+l+', com cobertura)',p:MINI_COB,d:'Serve 1 pessoa'});
-  ALL.push({id:'pi'+i,pai:'pi',g:'bolo',fam:'pi',sab:i,cob:0,n:'Bolo piscina ('+l+')',p:PISCINA,d:'Serve de 10 a 12 pessoas. Escreva a cobertura que você quer nas observações do pedido.'});
-});
-const P=ALL.filter(x=>x.on!==false);
-const q={};
-const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
-const semP=x=>x.p==null, preco=(x,n=1)=>semP(x)?'a combinar':brl(x.p*n);
-const trav='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19h38l-4 17a3 3 0 0 1-3 2H12a3 3 0 0 1-3-2z"/><path d="M8 19c2-6 6-6 8-3 2-5 7-5 9-1 2-4 7-4 8 0 3-2 6 0 7 4"/><path d="M8 28h32"/></svg>';
-const card=x=>`<article class="item" id="c-${x.id}">${x.img?`<img src="img/${x.img}.jpg" alt="" loading="lazy">`:`<span class="semfoto">${trav}</span>`}<div class="info">${x.g==='promo'?'<span class="badge">Promoção</span>':x.g==='bolo'?'<span class="badge">Por encomenda</span>':''}<h3><a href="#doce-${x.id}">${x.n}</a></h3>${x.d?`<p class="d">${x.d}</p>`:''}<div class="prices"><span class="price${semP(x)&&!x.ap?' comb':''}">${x.ap?'<small>A partir de</small> '+brl(x.ap):semP(x)?'Preço a combinar':brl(x.p)}</span>${x.de?`<s class="old">${brl(x.de)}</s>`:''}</div>${x.escolhe?`<div class="qty"><a class="add" href="#doce-${x.id}">${x.bt||'Escolher tamanho'}</a></div>`:`<div class="qty"><button type="button" class="less" data-d="-1" data-id="${x.id}" aria-label="Tirar ${x.n}">−</button><output id="q-${x.id}" aria-live="polite">0</output><button type="button" class="add" data-d="1" data-id="${x.id}" aria-label="Adicionar ${x.n}"><span class="t">Adicionar</span><span class="m">+</span></button></div>`}</div></article>`;
-const linha=x=>`<li class="linha" id="c-${x.id}"><h3><a href="#doce-${x.id}">${x.l||x.n}</a>${x.sub||x.d?`<small>${x.sub||x.d}</small>`:''}</h3><i class="pts"></i><span class="price${semP(x)?' comb':''}">${semP(x)?'A combinar':brl(x.p)}</span>${x.cobre?`<div class="qty"><a class="add" href="#doce-${x.id}" aria-label="Adicionar ${x.n}: escolher com ou sem cobertura">+</a></div>`:`<div class="qty"><button type="button" class="less" data-d="-1" data-id="${x.id}" aria-label="Tirar ${x.n}">−</button><output id="q-${x.id}" aria-live="polite">0</output><button type="button" class="add" data-d="1" data-id="${x.id}" aria-label="Adicionar ${x.n}">+</button></div>`}</li>`;
-const extraBolos=`<div class="esp"><div><h3>Mini bolo <b>${brl(MINI)}</b></h3><p>Mesmos sabores, serve 1 pessoa. Com cobertura: ${brl(MINI_COB)}</p><a class="add" href="#doce-mi0">Escolher sabor</a></div><div><h3>Bolo piscina <b>${brl(PISCINA)}</b></h3><p>Qualquer sabor, cobertura à escolha. Serve de 10 a 12 pessoas</p><a class="add" href="#doce-pi0">Escolher sabor</a></div></div><p class="cobre"><span>Cobertura adicional: <b>+ ${brl(COBERTURA)}</b></span><small>Toque no + do bolo para escolher com ou sem cobertura</small></p>`;
-/* seções do cardápio: a que não tiver doce ativo some sozinha */
-const SEC=[['promo','Promoções','Combinações que saem mais em conta','combo-trio'],['pote','Potinhos','Doces de colher, prontos para entrega','pudim'],['brownie','Brownies','Recheados e prontos para entrega','brownie-ninho'],['bolo','Bolos caseiros','',''],['musse','Musses','Garrafinha de 300 ml, pronta entrega','morango'],['trav','Sobremesas na travessa','Toque no preço do tamanho que você quer','']].filter(s=>P.some(x=>x.g===s[0]));
-document.getElementById('nomes').innerHTML=document.getElementById('cats').innerHTML=SEC.map(([g,n])=>`<a href="#s-${g}">${n}</a>`).join('');
-/* resumo de até que horas pedir (se mudar os HORÁRIOS, mude aqui também) */
-const prazo='<div class="prazo"><b>Até que horas pedir</b><dl><div><dt>Para a manhã</dt><dd>20h <small>do dia anterior</small></dd></div><div><dt>Para a tarde</dt><dd>11h <small>do mesmo dia</small></dd></div><div><dt>Para a noite</dt><dd>14h <small>do mesmo dia</small></dd></div></dl></div>';
-document.getElementById('menu').innerHTML=SEC.map(([g,n,t])=>{const l=P.filter(x=>x.g===g&&!x.pai);return `<section class="sec" id="s-${g}" style="--n:${l.length}"><div class="st"><h2>${n}</h2>${g==='bolo'||g==='trav'?'<b class="selo">Por encomenda</b>':''}${t?`<p>${t}</p>`:''}${g==='bolo'||g==='trav'?prazo:''}</div>${g==='trav'?`<div class="tb"><div class="tl th" aria-hidden="true"><span></span>${TAM.map(([t,p])=>`<span>${t}<small>${p}</small></span>`).join('')}</div>${TRAVESSAS.map(([n],i)=>`<div class="tl"><h3>${n}</h3>${l.filter(x=>x.tv===i).map(x=>`<a href="#doce-${x.id}" aria-label="${x.n}, ${semP(x)?'preço a combinar':brl(x.p)}"><small>${x.l}</small>${semP(x)?'A combinar':brl(x.p)}</a>`).join('')}</div>`).join('')}</div>`:['bolo','pote','brownie'].includes(g)?`<div><ul class="lista">${l.map(linha).join('')}</ul>${g==='bolo'?extraBolos:''}</div>`:`<div class="grid${l.length<3?' par':''}">${l.map(card).join('')}</div>`}</section>`}).join('');
-const $=id=>document.getElementById(id);
-try{const s=JSON.parse(localStorage.getItem('dada-pedido2')||'{}');for(const k in (s.q||{}))if(P.some(x=>x.id===k))q[k]=s.q[k];if(s.nome)$('nome').value=s.nome;if(s.modo)$('modo').value=s.modo;if(s.end)$('end').value=s.end}catch(e){}
-/* hora de Fortaleza (UTC-3), seja qual for o fuso do aparelho */
-const agoraCE=()=>{const n=new Date();return new Date(n.getTime()+(n.getTimezoneOffset()-180)*6e4)};
-/* HORÁRIOS (em horas; 0 = domingo, 6 = sábado). Para mudar, mexa só aqui */
-const RETIRADA=[8,22];                                          /* retirada e Uber/99, todos os dias */
-const ENTREGA=d=>d===0||d===6?[8,22]:[20,22];                   /* fim de semana : segunda a sexta */
-const ENC_CEDO=6;                                               /* encomenda pode ser retirada a partir desta hora */
-/* bolos e travessas: até que horas pedir */
-const TARDE=13, NOITE=18;                                       /* a tarde começa às 13h e a noite às 18h */
-const PEDIR_TARDE=11;                                           /* para a tarde de hoje, pedir até as 11h */
-const PEDIR_NOITE=14;                                           /* para a noite de hoje, pedir até as 14h */
-const PEDIR_MANHA=20;                                           /* para a manhã de amanhã, pedir até as 20h de hoje */
-const dia0=(k=0)=>{const n=agoraCE();return new Date(n.getFullYear(),n.getMonth(),n.getDate()+k)};
-/* horas livres num dia, de meia em meia hora */
-function horas(dia, modo, encomenda) {
-  const n = agoraCE();
-  const agora = n.getHours() + n.getMinutes() / 60;
-  const faltam = Math.round((dia - dia0()) / 864e5); // dias até a data
-  if (faltam < 0) return [];
+    <dialog class="order" id="pedido" aria-labelledby="pt">
+      <div class="oh">
+        <h2 id="pt">Seu pedido</h2>
+        <button type="button" class="close" id="fechar">Fechar</button>
+      </div>
+      <ul class="lines" id="lines"></ul>
+      <p class="empty" id="empty">Toque em Adicionar para escolher seus doces.</p>
+      <label
+        >Seu nome<input
+          id="nome"
+          autocomplete="name"
+          placeholder="Como podemos te chamar?"
+          aria-describedby="e-nome"
+        /><small class="err" id="e-nome" hidden>Escreva seu nome.</small></label
+      >
+      <label
+        >Como quer receber?
+        <select id="modo">
+          <option value="entrega">Entrega (+ R$ 2,00)</option>
+          <option value="retirada">Retirada</option>
+          <option value="uber">Uber ou 99 (corrida por sua conta)</option>
+        </select>
+      </label>
+      <label id="endL"
+        >Endereço<input
+          id="end"
+          autocomplete="street-address"
+          placeholder="Rua, número e ponto de referência"
+          aria-describedby="e-end"
+        /><small class="err" id="e-end" hidden>Escreva o endereço da entrega.</small></label
+      >
+      <fieldset class="seg" id="quandoBox">
+        <legend>Para quando?</legend>
+        <label class="opt"><input type="radio" name="quando" value="hoje" checked /> Hoje</label>
+        <label class="opt"><input type="radio" name="quando" value="agendar" /> Outro dia</label>
+      </fieldset>
+      <p class="hint" id="encTxt" hidden></p>
+      <div class="row2" id="agendaBox">
+        <label id="diaL" hidden
+          >Dia<input type="date" id="dia" aria-describedby="e-dia" /><small
+            class="err"
+            id="e-dia"
+            hidden
+            >Escolha o dia.</small
+          ></label
+        >
+        <label
+          >Horário<select id="hora" aria-describedby="e-hora"></select
+          ><small class="err" id="e-hora" hidden></small
+        ></label>
+      </div>
+      <p class="hint" id="diaTxt" hidden></p>
+      <label
+        >Forma de pagamento
+        <select id="pag">
+          <option value="pix">Pix</option>
+          <option value="dinheiro">Dinheiro</option>
+          <option value="cartao">Cartão (link de pagamento)</option>
+        </select>
+      </label>
+      <label id="trocoL" hidden
+        >Troco para quanto?<input
+          id="troco"
+          inputmode="decimal"
+          placeholder="Ex.: 50 (deixe vazio se não precisar)"
+      /></label>
+      <p class="hint" id="pagTxt"></p>
+      <label
+        >Observações<textarea id="obs" rows="1" placeholder="Ex.: sabor da mousse"></textarea>
+      </label>
+      <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+      <p class="hint" id="combTxt" hidden>
+        Falta somar os itens com preço a combinar. Passamos o valor pelo WhatsApp.
+      </p>
+      <a class="send" id="send" href="https://wa.me/5585989088848" aria-disabled="true">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z" />
+        </svg>
+        Enviar pedido no WhatsApp</a
+      >
+      <p class="note">O pedido abre no WhatsApp (85) 98908-8848, pronto para enviar.</p>
+    </dialog>
 
-  let [abre, fecha] = modo === 'entrega' ? ENTREGA(dia.getDay()) : RETIRADA;
-
-  if (encomenda) {
-    if (modo !== 'entrega') abre = ENC_CEDO;
-    if (faltam === 0) {
-      if (agora < PEDIR_TARDE) abre = Math.max(abre, TARDE);
-      else if (agora < PEDIR_NOITE) abre = Math.max(abre, NOITE);
-      else return []; // não dá mais tempo para hoje
-    }
-    if (faltam === 1 && agora >= PEDIR_MANHA) abre = Math.max(abre, TARDE);
-  } else if (faltam === 0) {
-    abre = Math.max(abre, agora);
-  }
-
-  const livres = [];
-  for (let h = Math.ceil(abre * 2) / 2; h <= fecha; h += 0.5) {
-    const hora = String(Math.floor(h)).padStart(2, '0');
-    livres.push(hora + (h % 1 ? ':30' : ':00'));
-  }
-  return livres;
-}
-function loja(){
-  const h=agoraCE().getHours(),[a,b]=RETIRADA;
-  return h>=a&&h<b?{aberto:true,txt:'Aberto até as '+b+'h'}:{txt:'Fechado, abre '+(h<a?'hoje':'amanhã')+' às '+a+'h'};
-}
-let autoDia=false; /* mudou sozinho para Outro dia */
-function render(){
-  const lj=loja();
-  $('ab').hidden=!lj.txt;$('ab').textContent=lj.txt||'';$('ab').classList.toggle('sim',!!lj.aberto);
-  const items=P.filter(x=>q[x.id]>0);
-  for(const x of P){if(!$('q-'+x.id))continue;$('q-'+x.id).textContent=q[x.id]||0;$('c-'+x.id).classList.toggle('tem',q[x.id]>0)}
-  const modo=$('modo').value, taxa=modo==='entrega'?2:0;
-  const sub=items.reduce((s,x)=>s+(x.p||0)*q[x.id],0);
-  const total=sub+(items.length?taxa:0);
-  $('lines').innerHTML=items.map(x=>`<li class="lp"><span>${x.n}<small>${preco(x,q[x.id])}</small></span><span class="mq"><button type="button" data-d="-1" data-id="${x.id}" aria-label="Tirar ${x.n}">−</button><b>${q[x.id]}</b><button type="button" data-d="1" data-id="${x.id}" aria-label="Adicionar ${x.n}">+</button></span></li>`).join('')+(items.length&&taxa?`<li><span>Entrega</span><span>${brl(taxa)}</span></li>`:'');
-  $('empty').hidden=items.length>0;
-  $('endL').hidden=modo==='retirada';
-  const comb=items.some(semP),totTxt=brl(total)+(comb?' + itens a combinar':'');
-  $('total').textContent=brl(total);$('combTxt').hidden=!comb;const qt=items.reduce((s,x)=>s+q[x.id],0);
-  $('barT').textContent=qt?'Pedido '+brl(total):'Pedido';$('barN').textContent=qt;$('barN').hidden=!qt;$('bar').classList.toggle('on',qt>0);
-  const nome=$('nome').value.trim(),end=$('end').value.trim(),obs=$('obs').value.trim();
-  const temEnc=items.some(x=>x.g==='bolo'||x.g==='trav');
-  const rh=document.querySelector('input[name=quando][value=hoje]'),hOk=horas(dia0(),modo,temEnc).length>0;
-  if(!hOk&&rh.checked){document.querySelector('input[name=quando][value=agendar]').checked=true;autoDia=true}
-  else if(hOk&&autoDia&&!$('dia').value){rh.checked=true;autoDia=false}
-  rh.closest('label').hidden=!hOk;
-  $('encTxt').hidden=hOk&&!temEnc;
-  $('encTxt').textContent=temEnc?'Bolos e sobremesas na travessa são por encomenda. '+(hOk?'Pedindo agora, para hoje ficam prontos a partir das '+(agoraCE().getHours()<PEDIR_TARDE?TARDE:NOITE)+'h.':'Para receber no mesmo dia, o pedido vai até as '+PEDIR_NOITE+'h.'+(agoraCE().getHours()>=PEDIR_MANHA?' Para amanhã, a partir das '+TARDE+'h.':'')):'O horário de hoje já encerrou. Escolha outro dia.';
-  const quando=document.querySelector('input[name=quando]:checked').value;
-  $('diaL').hidden=quando!=='agendar';
-  const diaV=$('dia').value; let diaTxt='';
-  if(quando==='agendar'&&diaV){const [y,mo,d]=diaV.split('-').map(Number);const dt=new Date(y,mo-1,d);const wd=dt.toLocaleDateString('pt-BR',{weekday:'long'});diaTxt=wd.charAt(0).toUpperCase()+wd.slice(1)+', '+String(d).padStart(2,'0')+'/'+String(mo).padStart(2,'0')}
-  $('diaTxt').hidden=!diaTxt; $('diaTxt').textContent=diaTxt?'Encomenda para: '+diaTxt:'';
-  const pag=$('pag').value, troco=$('troco').value.trim();
-  $('trocoL').hidden=pag!=='dinheiro';
-  $('pagTxt').textContent={pix:'Enviaremos a chave Pix pelo WhatsApp.',dinheiro:'Pagamento na entrega ou na retirada.',cartao:'Enviaremos o link de pagamento do banco pelo WhatsApp.'}[pag];
-  const pagTxt={pix:'Pix',dinheiro:'Dinheiro'+(troco?' (troco para R$ '+troco+')':''),cartao:'Cartão – aguardo o link de pagamento'}[pag];
-  /* horas que o cliente pode escolher */
-  {const d=quando==='hoje'?dia0():diaV?new Date(diaV+'T00:00'):null,o=d?horas(d,modo,temEnc):[],v=$('hora').value;
-   const h=`<option value="">${d?(o.length?'Escolha':'Sem horário neste dia'):'Escolha o dia antes'}</option>`+o.map(x=>`<option>${x}</option>`).join('');
-   if($('hora').dataset.h!==h){$('hora').innerHTML=h;$('hora').dataset.h=h;$('hora').value=o.includes(v)?v:''}
-   $('hora').disabled=!o.length}
-  const hora=$('hora').value,as=hora?', às '+hora:'';
-  const quandoTxt=(quando==='agendar'?(diaTxt?'Encomenda para '+diaTxt:'Encomenda (dia a combinar)'):temEnc?'Encomenda para hoje':'Para hoje')+as;
-  const modoTxt={entrega:'Entrega no Conjunto Ceará'+(end?' – '+end:''),retirada:'Retirada no Conjunto Ceará',uber:'Uber ou 99, corrida por minha conta'+(end?' – '+end:'')}[modo];
-  const msg=['Olá, Dadá Gourmet! Quero fazer um pedido:','',...items.map(x=>`• ${q[x.id]}x ${x.n} – ${preco(x,q[x.id])}`),'',...(taxa&&items.length?['Taxa de entrega: '+brl(taxa)]:[]),'Total: '+totTxt,'Quando: '+quandoTxt,'Receber: '+modoTxt,'Pagamento: '+pagTxt,...(nome?['Nome: '+nome]:[]),...(obs?['Obs.: '+obs]:[])].join('\n');
-  const a=$('send');a.href='https://wa.me/5585989088848?text='+encodeURIComponent(msg);a.setAttribute('aria-disabled',items.length?'false':'true');
-  try{localStorage.setItem('dada-pedido2',JSON.stringify({q,nome,modo:$('modo').value,end}))}catch(e){}
-}
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;q[id]=Math.max(0,Math.min(50,(q[id]||0)+Number(b.dataset.d)));render()});
-for(const id of ['nome','modo','end','obs','dia','hora','pag','troco'])$(id).addEventListener('input',render);
-for(const r of document.querySelectorAll('input[name=quando]'))r.addEventListener('change',render);
-{const t=agoraCE();t.setDate(t.getDate()+1);$('dia').min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
-render();setInterval(render,60000);
-/* página do doce: abre pelo endereço #doce-..., então o botão voltar do celular também fecha */
-const dlg=$('doce'); let atual=null,qtd=1,dentro=false;
-const VAR=[['Sabor',{mo:'Morango',mc:'Morango com chocolate',ma:'Maracujá',mx:'Maracujá com chocolate',li:'Limão'}],['Recheio',{bn:'Ninho',bb:'Brigadeiro'}],['Sabores',{dm:'1 de cada',dn:'2 de Ninho',dg:'2 de brigadeiro'}]];
-const infoDe={pote:'Pronta entrega.',brownie:'Pronta entrega.',bolo:'Feito por encomenda.',trav:'Feita por encomenda.',musse:'Garrafinha de 300 ml, pronta entrega.',promo:'Pronta entrega.',enc:'Feito por encomenda, com 1 dia de antecedência.'};
-function valor(){$('dQ').textContent=qtd;$('dM').disabled=qtd<2;$('dA').textContent=semP(atual)?'Adicionar ao pedido':'Adicionar '+brl(atual.p*qtd)}
-function mostra(x){
-  atual=x;
-  $('dN').textContent=x.n;
-  $('dD').textContent=x.d||'';$('dD').hidden=!x.d;
-  $('dP').textContent=semP(x)?'Preço a combinar':brl(x.p);$('dO').textContent=x.de?brl(x.de):'';$('dO').hidden=!x.de;
-  $('dF').hidden=!x.img;dlg.classList.toggle('so',!x.img);if(x.img){$('dF').src='img/'+x.img+'.jpg';$('dF').alt=x.n}
-  const v=VAR.find(v=>v[1][x.id]),gr=[];
-  if(v)gr.push([v[0],Object.entries(v[1]).filter(([i])=>P.some(y=>y.id===i))]);
-  if(x.fam){
-    const acha=(sab,cob)=>P.find(y=>y.fam===x.fam&&y.sab===sab&&y.cob===cob);
-    if(x.fam!=='bo')gr.push(['Sabor',BOLOS.map(([l],i)=>[acha(i,x.cob).id,l])]);
-    if(x.fam!=='pi')gr.push(['Com ou sem cobertura?',[0,1].map(c=>{const y=acha(x.sab,c);return [y.id,c?'Com cobertura, '+brl(y.p):'Sem cobertura, '+brl(y.p)]})]);
-  }
-  $('dV').innerHTML=gr.filter(([,o])=>o.length>1).map(([t,o])=>`<fieldset class="vars"><legend>${t}</legend><div>${o.map(([i,n])=>`<button type="button" data-v="${i}" aria-pressed="${i===x.id}">${n}</button>`).join('')}</div></fieldset>`).join('');
-  $('dV').hidden=!$('dV').innerHTML;
-  $('dR').textContent=(semP(x)?infoDe[x.g]+' Confirmamos o valor pelo WhatsApp.':infoDe[x.g]);
-  valor();
-}
-function rota(){
-  const id=(location.hash.match(/^#doce-(\w+)$/)||[])[1];
-  let x=P.find(y=>y.id===id);if(x&&x.escolhe)x=P.find(y=>y.id===x.escolhe);
-  if(!x){if(dlg.open)dlg.close();return}
-  qtd=1;mostra(x);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
-}
-let tVolta;
-function volta(){if(dlg.open)dlg.close();if(dentro){dentro=false;history.back();tVolta=setTimeout(()=>{if(location.hash.startsWith('#doce-')&&!dlg.open)history.replaceState(null,'',location.pathname+location.search)},400)}else{history.replaceState(null,'',location.pathname+location.search);rota()}}
-document.addEventListener('click',e=>{if(e.target.closest('a[href^="#doce-"]')){dentro=true;clearTimeout(tVolta)}});
-addEventListener('hashchange',rota);
-for(const b of document.querySelectorAll('[data-voltar]'))b.addEventListener('click',volta);
-dlg.addEventListener('click',e=>{if(e.target===dlg)volta()});
-dlg.addEventListener('cancel',e=>{e.preventDefault();volta()});
-$('dV').addEventListener('click',e=>{const i=e.target.dataset.v;if(!i)return;const g=[...$('dV').children].indexOf(e.target.closest('fieldset'));history.replaceState(null,'','#doce-'+i);mostra(P.find(y=>y.id===i));$('dV').children[g].querySelector('[aria-pressed=true]').focus({preventScroll:true})});
-$('dM').addEventListener('click',()=>{qtd=Math.max(1,qtd-1);valor()});
-$('dX').addEventListener('click',()=>{qtd=Math.min(50,qtd+1);valor()});
-$('dA').addEventListener('click',()=>{q[atual.id]=Math.min(50,(q[atual.id]||0)+qtd);render();volta()});
-$('dS').addEventListener('click',async()=>{const b=$('dS');try{if(navigator.share)await navigator.share({title:'Dadá Gourmet: '+atual.n,url:location.href});else{await navigator.clipboard.writeText(location.href);b.textContent='Link copiado';setTimeout(()=>b.textContent='Compartilhar este doce',2000)}}catch(e){}});
-rota();
-/* as abas só aparecem na faixa de cima depois que os nomes saem da tela */
-new IntersectionObserver(([e])=>document.body.classList.toggle('rolou',!e.isIntersecting),{rootMargin:'-62px 0px 0px'}).observe($('nomes'));
-/* marca a aba da seção que está na tela */
-{const ab=[...document.querySelectorAll('.abas a')];const io=new IntersectionObserver(es=>{for(const e of es){const a=ab.find(a=>a.hash==='#'+e.target.id);if(e.isIntersecting){a.setAttribute('aria-current','true');const n=$('cats');n.scrollTo({left:a.offsetLeft-n.offsetLeft-16,behavior:'smooth'})}else a.removeAttribute('aria-current')}},{rootMargin:'-35% 0px -64% 0px'});for(const x of document.querySelectorAll('.sec'))io.observe(x)}
-/* abrir e fechar a janela do pedido */
-const ped=$('pedido');
-for(const b of document.querySelectorAll('[data-abrir]'))b.addEventListener('click',()=>ped.showModal());
-$('fechar').addEventListener('click',()=>ped.close());
-/* confere o que falta antes de abrir o WhatsApp */
-function falta(){
-  const ent=$('modo').value==='entrega',ag=document.querySelector('input[name=quando]:checked').value==='agendar';
-  $('e-hora').textContent='Escolha o horário.';
-  const e={nome:!$('nome').value.trim(),end:ent&&!$('end').value.trim(),dia:ag&&!$('dia').value,hora:!$('hora').value};
-  for(const k in e){$('e-'+k).hidden=!e[k];$(k).setAttribute('aria-invalid',e[k])}
-  return Object.keys(e).filter(k=>e[k]);
-}
-let tentou=false;
-$('send').addEventListener('click',ev=>{tentou=true;const f=falta();if(f.length){ev.preventDefault();$(['nome','end','dia','hora'].find(k=>f.includes(k))).focus()}});
-ped.addEventListener('input',()=>{if(tentou)falta()});
-/* setinha de voltar ao topo: aparece no fim da página, no celular */
-new IntersectionObserver(([e])=>$('subir').classList.toggle('on',e.isIntersecting),{rootMargin:'0px 0px -90px'}).observe($('receber'));
-$('subir').addEventListener('click',()=>scrollTo({top:0}));
-/* aviso de adicionado à sacola */
-let tAviso;
-function avisa(n){$('avisoT').textContent=n+' foi para a sacola';$('aviso').classList.add('on');clearTimeout(tAviso);tAviso=setTimeout(()=>$('aviso').classList.remove('on'),2600)}
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-id][data-d="1"]');if(b&&!ped.open)avisa(P.find(x=>x.id===b.dataset.id).n)});
-$('dA').addEventListener('click',()=>avisa(atual.n));
-ped.addEventListener('click',e=>{if(e.target===ped){const r=ped.getBoundingClientRect();if(e.clientX<r.left)ped.close()}});
-}
-</script>
-</body>
+    <script src="js/cardapio.js"></script>
+    <script src="js/horarios.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>
