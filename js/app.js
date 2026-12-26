@@ -180,7 +180,7 @@ function render() {
     ...(obs ? ['Obs.: ' + obs] : []),
   ].join('\n');
   const a = $('send');
-  a.href = 'https://wa.me/5585989088848?text=' + encodeURIComponent(msg);
+  a.href = 'https://wa.me/5585989098848?text=' + encodeURIComponent(msg);
   a.setAttribute('aria-disabled', items.length ? 'false' : 'true');
   try {
     localStorage.setItem('dada-pedido2', JSON.stringify({ q, nome, modo: $('modo').value, end }));
