@@ -478,16 +478,32 @@ const PEDIR_NOITE=14;                                           /* para a noite 
 const PEDIR_MANHA=20;                                           /* para a manhã de amanhã, pedir até as 20h de hoje */
 const dia0=(k=0)=>{const n=agoraCE();return new Date(n.getFullYear(),n.getMonth(),n.getDate()+k)};
 /* horas livres num dia, de meia em meia hora */
-function horas(dt,modo,enc){
-  const n=agoraCE(),agora=n.getHours()+n.getMinutes()/60,k=Math.round((dt-dia0())/864e5);
-  let [a,b]=modo==='entrega'?ENTREGA(dt.getDay()):RETIRADA;
-  if(k<0)return [];
-  if(enc){
-    if(modo!=='entrega')a=ENC_CEDO;
-    if(k===0)a=agora<PEDIR_TARDE?Math.max(a,TARDE):agora<PEDIR_NOITE?Math.max(a,NOITE):99;
-    if(k===1&&agora>=PEDIR_MANHA)a=Math.max(a,TARDE);
-  }else if(k===0)a=Math.max(a,agora);
-  const o=[];for(let h=Math.ceil(a*2)/2;h<=b;h+=.5)o.push(String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00'));return o;
+function horas(dia, modo, encomenda) {
+  const n = agoraCE();
+  const agora = n.getHours() + n.getMinutes() / 60;
+  const faltam = Math.round((dia - dia0()) / 864e5); // dias até a data
+  if (faltam < 0) return [];
+
+  let [abre, fecha] = modo === 'entrega' ? ENTREGA(dia.getDay()) : RETIRADA;
+
+  if (encomenda) {
+    if (modo !== 'entrega') abre = ENC_CEDO;
+    if (faltam === 0) {
+      if (agora < PEDIR_TARDE) abre = Math.max(abre, TARDE);
+      else if (agora < PEDIR_NOITE) abre = Math.max(abre, NOITE);
+      else return []; // não dá mais tempo para hoje
+    }
+    if (faltam === 1 && agora >= PEDIR_MANHA) abre = Math.max(abre, TARDE);
+  } else if (faltam === 0) {
+    abre = Math.max(abre, agora);
+  }
+
+  const livres = [];
+  for (let h = Math.ceil(abre * 2) / 2; h <= fecha; h += 0.5) {
+    const hora = String(Math.floor(h)).padStart(2, '0');
+    livres.push(hora + (h % 1 ? ':30' : ':00'));
+  }
+  return livres;
 }
 function loja(){
   const h=agoraCE().getHours(),[a,b]=RETIRADA;
